@@ -1,0 +1,68 @@
+/* Vanvaas Styles */
+.vanvaas {
+    background: linear-gradient(180deg, #1a2f24 0%, #2a3a32 100%);
+    /* Deep forest tones */
+    color: var(--color-text-light);
+    overflow: hidden;
+}
+
+.vanvaas-card {
+    background: rgba(254, 252, 251, 0.95);
+    max-width: 600px;
+    padding: 4rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    margin-left: auto;
+    /* Push to right */
+}
+
+/* CSS Geometry to simulate forest trees in background */
+.forest-silhouettes {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background:
+        linear-gradient(to top, rgba(15, 25, 20, 1) 0%, transparent 100%),
+        repeating-linear-gradient(90deg,
+            transparent 0,
+            transparent 5%,
+            rgba(20, 30, 25, 0.8) 5%,
+            rgba(20, 30, 25, 0.8) 6%,
+            transparent 6%,
+            transparent 12%,
+            rgba(15, 25, 20, 0.9) 12%,
+            rgba(15, 25, 20, 0.9) 14%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.fog-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(200, 220, 210, 0.1) 0%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+@keyframes drift {
+    0% {
+        transform: translateX(-2%);
+    }
+
+    100% {
+        transform: translateX(2%);
+    }
+}
+
+@media (max-width: 768px) {
+    .vanvaas-card {
+        margin: 0 auto;
+        padding: 2rem;
+    }
+}

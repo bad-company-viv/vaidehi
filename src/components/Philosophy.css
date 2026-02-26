@@ -1,0 +1,24 @@
+/* Philosophy Styles */
+.philosophy {
+    background-color: var(--color-text-dark);
+    color: var(--color-text-light);
+    position: relative;
+}
+
+.philosophy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.philosophy h3 {
+    letter-spacing: 0.1em;
+}
+
+.text-gold {
+    color: var(--color-gold);
+}

@@ -1,0 +1,103 @@
+/* The Bow Styles */
+.thebow {
+    background-color: var(--color-text-dark);
+    color: var(--color-text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.text-gold {
+    color: var(--color-gold);
+}
+
+.bow-visual-container {
+    position: relative;
+    width: 100%;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.abstract-bow {
+    width: 60vw;
+    max-width: 800px;
+    height: 15vw;
+    max-height: 200px;
+    border-top: 4px solid var(--color-gold);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    position: relative;
+    transition: transform 0.1s linear;
+}
+
+.bow-string {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.shatter-particles {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.shatter-particles span {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background-color: var(--color-gold);
+    opacity: 0;
+}
+
+/* Simple keyframes for a localized shatter effect on hover or scroll triggering */
+@keyframes shatterOut {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0) translate(var(--tx), var(--ty));
+        opacity: 0;
+    }
+}
+
+.thebow:hover .shatter-particles span {
+    animation: shatterOut 1s ease-out forwards;
+}
+
+.shatter-particles span:nth-child(1) {
+    --tx: 50px;
+    --ty: -100px;
+    left: 45%;
+    top: 40%;
+    transform: rotate(45deg);
+}
+
+.shatter-particles span:nth-child(2) {
+    --tx: -80px;
+    --ty: -50px;
+    left: 50%;
+    top: 50%;
+    transform: rotate(-30deg);
+}
+
+.shatter-particles span:nth-child(3) {
+    --tx: 20px;
+    --ty: -120px;
+    left: 55%;
+    top: 45%;
+    transform: rotate(15deg);
+}

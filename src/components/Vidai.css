@@ -1,0 +1,99 @@
+/* Vidai Styles */
+.vidai {
+    background-color: #fff9f0;
+    /* Very soft warm white */
+    color: var(--color-text-dark);
+}
+
+.vidai-ornament {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--color-gold);
+    transform: rotate(45deg);
+    position: relative;
+}
+
+.vidai-ornament::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-primary);
+}
+
+.text-quote-marks {
+    position: absolute;
+    top: -60px;
+    left: -20px;
+    font-family: var(--font-serif);
+    font-size: 8rem;
+    color: rgba(207, 170, 107, 0.2);
+    /* Faded Gold */
+    line-height: 1;
+}
+
+/* Gold Rain Effect */
+.gold-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.gold-rain span {
+    position: absolute;
+    top: -10%;
+    width: 1px;
+    height: 10vh;
+    background: linear-gradient(to bottom, transparent, var(--color-gold));
+    animation: fall linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(120vh);
+    }
+}
+
+.gold-rain span:nth-child(1) {
+    left: 10%;
+    animation-duration: 3s;
+    animation-delay: 0s;
+}
+
+.gold-rain span:nth-child(2) {
+    left: 30%;
+    animation-duration: 5s;
+    animation-delay: 1s;
+}
+
+.gold-rain span:nth-child(3) {
+    left: 50%;
+    animation-duration: 4s;
+    animation-delay: 2s;
+    height: 15vh;
+}
+
+.gold-rain span:nth-child(4) {
+    left: 70%;
+    animation-duration: 6s;
+    animation-delay: 0.5s;
+}
+
+.gold-rain span:nth-child(5) {
+    left: 90%;
+    animation-duration: 3.5s;
+    animation-delay: 1.5s;
+}
